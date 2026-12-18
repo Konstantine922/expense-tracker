@@ -4,15 +4,24 @@ import renderer from "./render.js";
 const expenses = [];
 
 document.querySelector("#addBtn").addEventListener("click", () => {
-  const description = document.querySelector("#desc").value.trim();
-  const cents = toCents(document.querySelector("#amount").value);
-  const category = document.querySelector("#category").value;
+  const message = document.querySelector("#message");
+  message.textContent = "";
+  message.classList.remove("err");
 
-  expenses.push({ description, cents, category });
+  try {
+    const description = document.querySelector("#desc").value.trim();
+    const cents = toCents(document.querySelector("#amount").value);
+    const category = document.querySelector("#category").value;
 
-  renderer.renderRows(expenses);
-  renderer.renderSummary(expenses);
+    expenses.push({ description, cents, category });
 
-  document.querySelector("#desc").value = "";
-  document.querySelector("#amount").value = "";
+    renderer.renderRows(expenses);
+    renderer.renderSummary(expenses);
+
+    document.querySelector("#desc").value = "";
+    document.querySelector("#amount").value = "";
+  } catch (error) {
+    message.textContent = error.message;
+    message.classList.add("err");
+  }
 });

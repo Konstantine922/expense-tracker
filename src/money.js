@@ -4,5 +4,12 @@ export function formatCurrency(cents) {
 }
 
 export function toCents(dollarString) {
-  return Math.round(Number(dollarString) * 100);
+  const amount = Number(dollarString);
+  const cents = Math.round(amount * 100);
+
+  if (!Number.isFinite(amount) || amount <= 0 || cents <= 0 || !Number.isSafeInteger(cents)) {
+    throw new Error("Please enter a valid positive amount.");
+  }
+
+  return cents;
 }
