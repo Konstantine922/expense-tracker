@@ -9,7 +9,10 @@ document.querySelector("#addBtn").addEventListener("click", () => {
   message.classList.remove("err");
 
   try {
-    const description = document.querySelector("#desc").value.trim();
+    const description = document.querySelector("#desc").value.trim()
+    if (!description) {
+      throw new Error("Please enter a description.");
+    }
     const cents = toCents(document.querySelector("#amount").value);
     const category = document.querySelector("#category").value;
 
