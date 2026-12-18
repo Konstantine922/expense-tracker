@@ -1,0 +1,18 @@
+import { toCents } from "./money.js";
+import renderer from "./render.js";
+
+const expenses = [];
+
+document.querySelector("#addBtn").addEventListener("click", () => {
+  const description = document.querySelector("#desc").value.trim();
+  const cents = toCents(document.querySelector("#amount").value);
+  const category = document.querySelector("#category").value;
+
+  expenses.push({ description, cents, category });
+
+  renderer.renderRows(expenses);
+  renderer.renderSummary(expenses);
+
+  document.querySelector("#desc").value = "";
+  document.querySelector("#amount").value = "";
+});

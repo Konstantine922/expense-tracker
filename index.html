@@ -71,27 +71,7 @@
   </table>
   <div id="summary"></div>
 
-  <script type="module">
-    import { toCents } from "./src/money.js";
-    import renderer from "./src/render.js";
-
-    const expenses = [];
-
-    function total(list) {
-      return list.reduce((sum, e) => sum + e.cents, 0);
-    }
-
-    document.querySelector("#addBtn").addEventListener("click", () => {
-      const description = document.querySelector("#desc").value.trim();
-      const cents = toCents(document.querySelector("#amount").value);
-      const category = document.querySelector("#category").value;
-      expenses.push({ description, cents, category });
-      renderer.renderRows(expenses);
-      renderer.renderSummary(expenses);
-      document.querySelector("#desc").value = "";
-      document.querySelector("#amount").value = "";
-    });
-  </script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 
 </html>
